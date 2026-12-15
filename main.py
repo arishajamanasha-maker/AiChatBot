@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 GROQ_API_KEY = os.environ["GROQ_API_KEY"]
-MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 SYSTEM_PROMPT = os.getenv(
     "SYSTEM_PROMPT",
     "You are a helpful AI assistant. Reply in the same language the user writes in.",
@@ -56,7 +56,7 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
             model=MODEL,
             messages=[{"role": "system", "content": SYSTEM_PROMPT}, *history[chat_id]],
             temperature=0.7,
-            max_tokens=1024,
+            max_tokens=2048,
         )
         reply = response.choices[0].message.content
         history[chat_id].append({"role": "assistant", "content": reply})
